@@ -261,7 +261,7 @@ Azure Function: metrics-aggregator
 - **Olavo Gomes** - Sponsor Executivo
 - **Daniel Gomes** - Product Owner / Gerente Service Desk
 - **Fabio Alexandre** - Gerente de Operações
-- **Ana Terra** - Comitê de Aprovação (reuniões semanais)
+- **Gestão** - Comitê de Aprovação (reuniões semanais)
 
 ### Time Técnico
 - **Renan** - Tech Lead / Solution Architect
@@ -271,7 +271,7 @@ Azure Function: metrics-aggregator
 - **Security/Compliance** - LGPD e auditoria
 
 ### Governança
-- **Reuniões Semanais**: Comitê gestão incidentes (Ana Terra)
+- **Reuniões Semanais**: Comitê gestão incidentes (Gestão)
 - **Reuniões Bi-semanais**: Review técnico (Daniel + Tech Lead)
 - **Reuniões Bi-semanais**: Stakeholders (todas as áreas)
 

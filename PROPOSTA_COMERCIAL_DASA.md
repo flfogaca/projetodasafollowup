@@ -1034,7 +1034,7 @@ Após o go-live, será necessário manter a infraestrutura e o suporte técnico 
   - Daniel Gomes (Product Owner)
   - Fabio Alexandre (Gerente Operações)
   - Jônatan Magno (Processos)
-  - Ana Terra (Comitê Aprovação)
+  - Gestão (Comitê Aprovação)
 - **DASA**: Validação de orçamento (R$ 385.000)
 - **DASA**: Definição de modelo de pagamento (Opção 1, 2 ou 3)
 
