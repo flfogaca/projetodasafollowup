@@ -1,5 +1,5 @@
 import React from 'react';
-import { Rocket, TrendingUp, Users, Zap, Globe, Shield, Target, Sparkles, ArrowRight, DollarSign, Server } from 'lucide-react';
+import { Rocket, TrendingUp, Users, Zap, Globe, Shield, Target, Sparkles, ArrowRight } from 'lucide-react';
 
 export default function PostPoC() {
   const evolutionPhases = [
@@ -110,7 +110,7 @@ export default function PostPoC() {
   ];
 
   const metrics = [
-    { label: 'Redução de Custos', value: '65%', timeline: 'Ano 2' },
+    { label: 'Redução de Tempo Manual', value: '87%', timeline: 'Ano 1' },
     { label: 'Taxa de Auto-Resolução', value: '45%', timeline: 'Ano 2' },
     { label: 'Satisfação do Usuário', value: '95%+', timeline: 'Ano 1' },
     { label: 'Tickets Processados/Dia', value: '1000+', timeline: 'Ano 2' },
@@ -152,39 +152,44 @@ export default function PostPoC() {
     return colors[impact as keyof typeof colors] || colors['Média'];
   };
 
-  const sustainabilityCosts = [
+  const supportPlans = [
     {
-      category: 'Infraestrutura Azure (DASA)',
+      tier: 'Bronze',
+      hours: '20h/mês',
+      description: 'Suporte básico para manutenção',
+      color: 'amber',
       items: [
-        { name: 'Azure Functions (consumo)', cost: 'R$ 0', description: 'Incluso na subscription DASA' },
-        { name: 'Azure Logic Apps', cost: 'R$ 0', description: 'Incluso na subscription DASA' },
-        { name: 'Azure SQL Database (S3)', cost: 'R$ 0', description: 'Incluso na subscription DASA' },
-        { name: 'Azure Monitor + Insights', cost: 'R$ 0', description: 'Incluso na subscription DASA' },
-      ],
-      subtotal: 'R$ 0/mês',
-      note: 'DASA já possui 100% Azure',
+        'Suporte técnico sob demanda',
+        'Correções de bugs',
+        'Atualizações de segurança',
+        'SLA: 72h para bugs críticos'
+      ]
     },
     {
-      category: 'Azure OpenAI GPT-4o (IA Unificada)',
+      tier: 'Prata',
+      hours: '40h/mês',
+      description: 'Suporte + melhorias evolutivas',
+      color: 'cyan',
       items: [
-        { name: 'Azure OpenAI GPT-4o', cost: 'R$ 2.500/mês', description: '~400K tokens/dia - Categorização + Análise' },
-      ],
-      subtotal: 'R$ 2.500/mês',
-      note: 'IA consolidada em Azure OpenAI GPT-4o',
+        'Tudo do plano Bronze',
+        'Melhorias evolutivas',
+        'Otimizações de performance',
+        'SLA: 48h para bugs críticos'
+      ]
     },
     {
-      category: 'Suporte e Manutenção (Otimizado)',
+      tier: 'Ouro',
+      hours: '80h/mês',
+      description: 'Suporte premium + desenvolvimento',
+      color: 'green',
       items: [
-        { name: 'Suporte Técnico On-Demand (20h/mês)', cost: 'R$ 4.000/mês', description: 'Desenvolvedor sob demanda' },
-        { name: 'Monitoramento Automático', cost: 'R$ 1.000/mês', description: 'Azure Monitor + alertas' },
-      ],
-      subtotal: 'R$ 5.000/mês',
-      note: 'Modelo otimizado para excelência',
-    },
+        'Tudo do plano Prata',
+        'Desenvolvimento de novas features',
+        'Análises preditivas',
+        'SLA: 24h para bugs críticos'
+      ]
+    }
   ];
-
-  const totalMonthlyCost = 7500;
-  const totalYearlyCost = totalMonthlyCost * 12;
 
   return (
     <section id="post-poc" className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-900 to-slate-950">
@@ -198,72 +203,57 @@ export default function PostPoC() {
             Sustentação e Evolução Pós-PoC
           </h2>
           <p className="text-lg text-slate-400 max-w-3xl mx-auto">
-            Custos de sustentação da plataforma e visão estratégica de expansão ao longo dos próximos 24 meses
+            Planos de suporte e visão estratégica de expansão ao longo dos próximos 24 meses
           </p>
         </div>
 
         <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border border-slate-700 rounded-xl p-8 mb-12">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-3 bg-gradient-to-br from-green-600/20 to-emerald-600/20 rounded-lg">
-              <DollarSign className="w-6 h-6 text-green-400" />
+              <Shield className="w-6 h-6 text-green-400" />
             </div>
             <div>
-              <h3 className="text-2xl font-bold text-white">Custo de Sustentação Mensal</h3>
-              <p className="text-slate-400 text-sm">Investimento necessário para manter a operação pós-PoC</p>
+              <h3 className="text-2xl font-bold text-white">Planos de Suporte e Sustentação</h3>
+              <p className="text-slate-400 text-sm">Escolha o modelo de suporte adequado para sua operação</p>
             </div>
           </div>
 
-          <div className="space-y-6 mb-6">
-            {sustainabilityCosts.map((section, idx) => (
-              <div key={idx} className="bg-slate-900/50 border border-slate-700 rounded-lg p-6">
-                <div className="flex items-center justify-between mb-2">
-                  <h4 className="text-lg font-semibold text-white flex items-center gap-2">
-                    <Server className="w-5 h-5 text-cyan-400" />
-                    {section.category}
-                  </h4>
-                  <span className={`text-xl font-bold ${section.subtotal === 'R$ 0/mês' ? 'text-emerald-400' : 'text-green-400'}`}>{section.subtotal}</span>
-                </div>
-                {section.note && (
-                  <p className="text-xs text-emerald-400 mb-4 bg-emerald-900/20 px-3 py-1 rounded-full inline-block">{section.note}</p>
-                )}
-                <div className="space-y-3">
-                  {section.items.map((item, itemIdx) => (
-                    <div key={itemIdx} className="flex items-center justify-between text-sm border-l-2 border-cyan-600/30 pl-4 py-2">
-                      <div className="flex-1">
-                        <p className="text-slate-300 font-medium">{item.name}</p>
-                        <p className="text-slate-500 text-xs">{item.description}</p>
+          <div className="grid md:grid-cols-3 gap-6">
+            {supportPlans.map((plan) => {
+              const colorClasses = {
+                amber: 'from-amber-900/30 to-amber-900/20 border-amber-700/50 text-amber-400',
+                cyan: 'from-cyan-900/30 to-cyan-900/20 border-cyan-700/50 text-cyan-400',
+                green: 'from-green-900/30 to-emerald-900/20 border-green-700/50 text-green-400'
+              }[plan.color];
+
+              return (
+                <div key={plan.tier} className={`bg-gradient-to-br ${colorClasses} border rounded-xl p-6`}>
+                  <h4 className="text-2xl font-bold text-white mb-2">{plan.tier}</h4>
+                  <p className={`text-3xl font-bold mb-2 ${plan.color === 'amber' ? 'text-amber-400' : plan.color === 'cyan' ? 'text-cyan-400' : 'text-green-400'}`}>
+                    {plan.hours}
+                  </p>
+                  <p className="text-sm text-slate-300 mb-4">{plan.description}</p>
+                  <div className="space-y-2">
+                    {plan.items.map((item) => (
+                      <div key={item} className="flex items-start gap-2 text-sm text-slate-300">
+                        <div className={`w-1.5 h-1.5 rounded-full mt-1.5 ${plan.color === 'amber' ? 'bg-amber-400' : plan.color === 'cyan' ? 'bg-cyan-400' : 'bg-green-400'}`}></div>
+                        {item}
                       </div>
-                      <span className={`font-mono font-semibold ${item.cost === 'R$ 0' ? 'text-emerald-400' : 'text-slate-300'}`}>{item.cost}</span>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          <div className="border-t border-slate-700 pt-6">
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-gradient-to-br from-green-900/30 to-emerald-900/30 border border-green-700/50 rounded-lg p-6">
-                <p className="text-sm text-green-300 mb-2 font-medium">Custo Total Mensal</p>
-                <p className="text-4xl font-bold text-green-400 mb-1">R$ {totalMonthlyCost.toLocaleString('pt-BR')}</p>
-                <p className="text-xs text-slate-400">~260 tickets/dia processados automaticamente</p>
-              </div>
-              <div className="bg-gradient-to-br from-blue-900/30 to-cyan-900/30 border border-blue-700/50 rounded-lg p-6">
-                <p className="text-sm text-blue-300 mb-2 font-medium">Custo Total Anual</p>
-                <p className="text-4xl font-bold text-blue-400 mb-1">R$ {totalYearlyCost.toLocaleString('pt-BR')}</p>
-                <p className="text-xs text-slate-400">~95.000 tickets/ano com automação 92%+</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-6 bg-emerald-900/20 border border-emerald-700/50 rounded-lg p-4">
+          <div className="mt-8 bg-emerald-900/20 border border-emerald-700/50 rounded-lg p-4">
             <div className="flex items-start gap-3">
               <Shield className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
               <div className="text-sm">
-                <p className="text-emerald-300 font-semibold mb-1">ROI Otimizado com Stack 100% Azure-DASA</p>
+                <p className="text-emerald-300 font-semibold mb-1">Infraestrutura 100% Azure-DASA</p>
                 <p className="text-slate-300">
-                  Com infraestrutura Azure 100% absorvida pela DASA e IA unificada em Azure OpenAI GPT-4o, o custo de sustentação foi <strong className="text-emerald-400">reduzido de R$ 21.400 para R$ 7.500/mês</strong> (-65%).
-                  Economia de <strong className="text-cyan-400">~195 horas/mês</strong> de trabalho manual representa <strong className="text-green-400">ROI positivo imediato</strong>.
+                  Com stack completamente integrado ao ambiente Azure da DASA, a infraestrutura já está incluída na subscription existente.
+                  O suporte foca em manutenção evolutiva, correções e melhorias contínuas do sistema.
                 </p>
               </div>
             </div>

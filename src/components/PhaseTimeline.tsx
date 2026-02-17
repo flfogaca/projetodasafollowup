@@ -5,101 +5,95 @@ export default function PhaseTimeline() {
     {
       id: 1,
       name: 'Fase 1: Descoberta e Design',
-      duration: '2 semanas',
-      hours: '104h',
+      duration: '4 semanas',
+      hours: '320h',
       color: 'blue',
       activities: [
-        'Levantamento e análise de requisitos',
-        'Definição da arquitetura técnica Azure-DASA',
-        'Prototipação de interfaces (UI/UX)',
-        'Planejamento de sprints e backlog',
-        'Planejamento de infraestrutura e segurança',
-        'Reuniões e alinhamentos'
+        'Análise de requisitos detalhada (todos os 6 módulos)',
+        'Design de arquitetura Azure (Logic Apps, Functions, SQL)',
+        'Prototipagem de fluxos principais',
+        'Validação com stakeholders DASA',
+        'Documentação de arquitetura',
+        'Backlog refinement'
       ],
       deliverables: [
         'Documento de arquitetura Azure-DASA',
-        'Protótipos UI/UX',
-        'Backlog priorizado'
+        'Protótipos de fluxos principais',
+        'Backlog priorizado',
+        'Validação com cliente'
       ]
     },
     {
       id: 2,
       name: 'Fase 2: Desenvolvimento Core',
-      duration: '5 semanas',
-      hours: '416h',
+      duration: '6 semanas',
+      hours: '480h',
       color: 'purple',
       activities: [
-        'Azure Functions e integrações (ServiceNow, Teams, AD, Azure OpenAI GPT-4o)',
-        'Azure Logic Apps workflows visuais',
-        'Dashboard operacional centralizado e telas de gestão',
-        'Módulos 1-6: monitoramento, categorização IA, Teams, escalação, contatos, qualidade',
-        'Infraestrutura Azure SQL Database + Secret Manager',
-        'Autenticação OAuth2 e RBAC com Azure AD',
-        'Testes unitários (cobertura >80%)'
+        'Desenvolvimento de 5 Azure Functions',
+        'Configuração de Azure Logic Apps workflows',
+        'Desenvolvimento de dashboard React',
+        'Integração com Azure OpenAI GPT-4o',
+        'Integração com ServiceNow, Teams, Active Directory',
+        'Desenvolvimento de banco de dados (Azure SQL)',
+        'Implementação de segurança (RBAC, encryption)'
       ],
       deliverables: [
-        'Azure Functions funcionais',
-        'Dashboard operacional completo',
-        'Integração ServiceNow/Teams/Twilio',
-        'Infraestrutura Azure provisionada'
+        '5 Azure Functions desenvolvidas e testadas',
+        '5+ Azure Logic Apps workflows configurados',
+        'Dashboard React com Power BI embarcado',
+        'Integração com ServiceNow, Teams, Azure OpenAI',
+        'Banco de dados estruturado',
+        'Segurança implementada (LGPD compliant)'
       ]
     },
     {
       id: 3,
       name: 'Fase 3: Integração e Testes',
-      duration: '2 semanas',
-      hours: '156h',
+      duration: '4 semanas',
+      hours: '320h',
       color: 'cyan',
       activities: [
-        'Testes de integração E2E',
-        'Testes de carga e performance',
-        'Testes de segurança (LGPD/RBAC)',
-        'Bug fixes e otimizações',
+        'Testes de integração end-to-end',
+        'Testes de performance e carga',
+        'Testes de segurança e penetration testing',
+        'Testes de conformidade LGPD',
+        'UAT com grupo select DASA',
         'Documentação técnica completa',
-        'Validação de todos os módulos'
+        'Documentação de usuário',
+        'Preparação de runbooks'
       ],
       deliverables: [
-        'Sistema integrado e validado',
-        'Relatórios de testes',
-        'Documentação técnica completa'
+        'Relatório de testes de integração',
+        'Relatório de testes de performance',
+        'Relatório de testes de segurança',
+        'Documentação técnica completa',
+        'Documentação de usuário',
+        'Runbooks e troubleshooting guides'
       ]
     },
     {
       id: 4,
-      name: 'Fase 4: Piloto com Grupo Select',
+      name: 'Fase 4: Piloto e Deploy',
       duration: '2 semanas',
-      hours: '78h',
+      hours: '173h',
       color: 'green',
       activities: [
-        'Deploy em ambiente de homologação',
-        'Treinamento do grupo piloto',
-        'Monitoramento intensivo e coleta de feedback',
-        'Ajustes baseados em feedback real',
-        'Validação de métricas e KPIs'
-      ],
-      deliverables: [
-        'Sistema validado em homologação',
-        'Relatório de piloto com métricas',
-        'Plano de rollout detalhado'
-      ]
-    },
-    {
-      id: 5,
-      name: 'Fase 5: Deploy e Go-Live',
-      duration: '1 semana',
-      hours: '52h',
-      color: 'amber',
-      activities: [
+        'Validação em ambiente de homologação',
+        'Testes finais com dados reais',
         'Deploy em produção',
-        'Monitoramento intensivo 24/7',
-        'Ajustes em tempo real',
-        'Documentação final e handover',
-        'Treinamento equipe de sustentação'
+        'Monitoramento inicial',
+        'Treinamento de usuários (24h)',
+        'Treinamento de administradores',
+        'Documentação de go-live',
+        'Suporte pós-deploy (primeiras 2 semanas)'
       ],
       deliverables: [
         'Sistema em produção',
-        'Documentação completa',
-        'Plano de suporte e sustentação'
+        'Documentação de go-live',
+        'Usuários treinados',
+        'Administradores treinados',
+        'Suporte inicial configurado'
       ]
     }
   ];
@@ -108,8 +102,7 @@ export default function PhaseTimeline() {
     blue: { bg: 'bg-blue-600', text: 'text-blue-400', border: 'border-blue-500', light: 'bg-blue-600/10' },
     purple: { bg: 'bg-purple-600', text: 'text-purple-400', border: 'border-purple-500', light: 'bg-purple-600/10' },
     cyan: { bg: 'bg-cyan-600', text: 'text-cyan-400', border: 'border-cyan-500', light: 'bg-cyan-600/10' },
-    green: { bg: 'bg-emerald-600', text: 'text-emerald-400', border: 'border-emerald-500', light: 'bg-emerald-600/10' },
-    amber: { bg: 'bg-amber-600', text: 'text-amber-400', border: 'border-amber-500', light: 'bg-amber-600/10' }
+    green: { bg: 'bg-emerald-600', text: 'text-emerald-400', border: 'border-emerald-500', light: 'bg-emerald-600/10' }
   };
 
   return (
@@ -121,12 +114,12 @@ export default function PhaseTimeline() {
             <h2 className="text-4xl font-bold text-white">Cronograma de Fases</h2>
           </div>
           <p className="text-xl text-slate-300">
-            5 fases estruturadas para entrega completa em 12 semanas (~3 meses)
+            4 fases estruturadas para entrega completa em 16 semanas (4 meses)
           </p>
         </div>
 
         <div className="mb-12 bg-gradient-to-r from-blue-600/10 to-purple-600/10 rounded-xl p-8 border border-blue-500/30">
-          <div className="grid grid-cols-5 gap-4">
+          <div className="grid grid-cols-4 gap-4">
             {phases.map((phase, index) => {
               const colors = colorMap[phase.color as keyof typeof colorMap];
               return (
@@ -149,11 +142,11 @@ export default function PhaseTimeline() {
               <div className="flex items-center gap-6">
                 <div className="text-right">
                   <div className="text-slate-400 text-xs">Duração</div>
-                  <div className="text-white text-xl font-bold">12 semanas</div>
+                  <div className="text-white text-xl font-bold">16 semanas</div>
                 </div>
                 <div className="text-right">
                   <div className="text-slate-400 text-xs">Esforço Total</div>
-                  <div className="text-white text-xl font-bold">806h</div>
+                  <div className="text-white text-xl font-bold">1.293h</div>
                 </div>
                 <div className="text-right">
                   <div className="text-slate-400 text-xs">Equipe</div>

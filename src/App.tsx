@@ -6,7 +6,7 @@ import TechnicalScope from './components/TechnicalScope';
 import Architecture from './components/Architecture';
 import WorkflowDiagram from './components/WorkflowDiagram';
 import KPIsDashboard from './components/KPIsDashboard';
-import ROICalculator from './components/ROICalculator';
+import TeamSchedule from './components/TeamSchedule';
 import InteractiveDemo from './components/InteractiveDemo';
 import EffortEstimateAzure from './components/EffortEstimateAzure';
 import PhaseTimeline from './components/PhaseTimeline';
@@ -71,8 +71,8 @@ function App() {
           <KPIsDashboard />
         </section>
 
-        <section id="roi" className="snap-start bg-slate-900/50">
-          <ROICalculator />
+        <section id="team-schedule" className="snap-start bg-slate-900/50">
+          <TeamSchedule />
         </section>
 
         <section id="demo" className="snap-start">

@@ -12,7 +12,7 @@ Site de apresentação interativa para o projeto de automação inteligente do F
 4. **Escopo Técnico** - Funcionalidades detalhadas em 7 seções expandíveis
 5. **Arquitetura** - Diagrama completo da stack Azure/DASA
 6. **Dashboard KPIs** - Métricas chave: 140k tickets antigos, 92% automação, 85 NPS
-7. **Calculadora ROI** - Análise financeira com cenários (5850h → 650h/mês)
+7. **Cronograma e Equipe** - Distribuição de 1.293 horas em 4 meses
 8. **Demo Interativa** - Simulação real do processamento com IA
 9. **Timeline** - Cronograma detalhado de 16 semanas com Azure
 10. **Roadmap 2026-2027** - Evolução estratégica: PoC → MVP → Escala → Plataforma
@@ -86,12 +86,12 @@ Site de apresentação interativa para o projeto de automação inteligente do F
 | Tickets "Limbo" | ~2000 | <50 | -97% |
 | SLA Compliance | 60% | 95%+ | +35% |
 
-### Análise Financeira
-- **Horas Manuais/Mês**: 5850.0h (processo atual)
-- **Horas com IA/Mês**: 650.0h (automação)
-- **Economia Mensal**: R$ 260.000+ (variável por cenário)
-- **Payback**: 6-8 meses
-- **ROI 3 Anos**: 450%+
+### Ganhos Operacionais
+- **Horas Manuais/Mês**: 5850h (processo atual)
+- **Horas com IA/Mês**: 772h (automação)
+- **Redução de Tempo**: 87% menos trabalho manual
+- **Taxa de Automação**: 52% → 80%+
+- **Acurácia IA**: 92%
 
 ## 🛠️ Instalação e Execução
 
@@ -140,7 +140,7 @@ src/
 │   ├── TechnicalScope.tsx      # 7 seções técnicas expandíveis
 │   ├── Architecture.tsx        # Diagrama stack Azure completa
 │   ├── KPIsDashboard.tsx       # Dashboard com 140k tickets + KPIs
-│   ├── ROICalculator.tsx       # Calculadora com análise 5850h→650h
+│   ├── TeamSchedule.tsx        # Cronograma e equipe (1.293h em 16 sem)
 │   ├── InteractiveDemo.tsx     # Demo simulação processamento IA
 │   ├── Timeline.tsx            # Cronograma 16 semanas Azure
 │   ├── Roadmap.tsx             # Roadmap 2026-2027 (PoC→Plataforma)
@@ -277,47 +277,43 @@ Azure Function: metrics-aggregator
 
 ## 📅 Timeline de Implementação (16 Semanas)
 
-### Fase 1: Descoberta e Design (2 semanas)
-- Análise de requisitos detalhada
-- Design da arquitetura Azure completa
-- Prototipagem de funcionalidades
-- **Deliverables**: Especificação técnica, diagramas arquitetura, matriz integrações
+### Fase 1: Descoberta e Design (4 semanas | 320h)
+- Análise de requisitos detalhada (todos os 6 módulos)
+- Design de arquitetura Azure (Logic Apps, Functions, SQL)
+- Prototipagem de fluxos principais
+- Validação com stakeholders DASA
+- **Deliverables**: Documento de arquitetura Azure-DASA, Protótipos, Backlog priorizado
 
-### Fase 2: Desenvolvimento Core (6 semanas)
-- Desenvolvimento engine IA (Vertex AI + GPT-4)
-- Configuração Azure Logic Apps (workflows visuais)
-- Desenvolvimento Azure Functions (5 funções)
-- Integração ServiceNow TSM + Teams Graph API
-- **Deliverables**: Azure Logic Apps configurado, 5 Azure Functions funcionais, Azure SQL schemas
+### Fase 2: Desenvolvimento Core (6 semanas | 480h)
+- Desenvolvimento de 5 Azure Functions
+- Configuração de Azure Logic Apps workflows
+- Desenvolvimento de dashboard React
+- Integração com Azure OpenAI GPT-4o
+- Integração com ServiceNow, Teams, Active Directory
+- **Deliverables**: 5 Azure Functions funcionais, Dashboard React com Power BI, Integrações completas
 
-### Fase 3: Integração e Testes (4 semanas)
-- Testes de integração completos
-- Testes de carga e performance
-- Testes de segurança (LGPD)
-- Bug fixes e otimizações
-- **Deliverables**: Sistema integrado, relatórios de testes, documentação operacional
+### Fase 3: Integração e Testes (4 semanas | 320h)
+- Testes de integração end-to-end
+- Testes de performance e carga
+- Testes de segurança e conformidade LGPD
+- UAT com grupo select DASA
+- Documentação técnica completa
+- **Deliverables**: Sistema integrado e validado, Relatórios de testes, Documentação completa
 
-### Fase 4: Piloto com Grupo Select (2 semanas)
-- Deploy em ambiente piloto
-- Treinamento do grupo Follow-Up
-- Coleta de feedback
-- Validação de métricas
-- **Deliverables**: Relatório piloto, métricas sucesso, Go/No-Go para produção
+### Fase 4: Piloto e Deploy (2 semanas | 173h)
+- Validação em ambiente de homologação
+- Deploy em produção
+- Treinamento de usuários e administradores
+- Monitoramento inicial
+- Suporte pós-deploy
+- **Deliverables**: Sistema em produção, Usuários treinados, Suporte configurado
 
-### Fase 5: Deploy e Otimização (2 semanas)
-- Deploy em produção (Azure)
-- Monitoramento 24/7 (Azure Monitor)
-- Ajustes em tempo real
-- Suporte intensivo ao time
-- **Deliverables**: Sistema em produção, runbooks, plano de suporte
-
-**Total**: 16 semanas | **Esforço**: 2000+ pessoa-horas | **Time**: 3 desenvolvedores
+**Total**: 16 semanas | **Esforço**: 1.293 horas | **Equipe**: 2 devs + 1 GP
 
 ### Marcos Principais (Go/No-Go)
-- ✅ **Semana 2**: Design aprovado
-- ✅ **Semana 8**: Desenvolvimento completo
-- ✅ **Semana 12**: Testes OK
-- ✅ **Semana 14**: Piloto validado
+- ✅ **Semana 4**: Design aprovado
+- ✅ **Semana 10**: Desenvolvimento completo
+- ✅ **Semana 14**: Testes OK
 - ✅ **Semana 16**: Go Live
 
 ## 🗺️ Roadmap Estratégico 2026-2027
@@ -379,10 +375,10 @@ Azure Function: metrics-aggregator
 - ⏳ Plano de segurança (RBAC, Secret Manager, TLS 1.3, audit log)
 
 ### Decisões Pendentes
-- ❗ Aprovar escopo e timeline final
-- ❗ Alocar recursos (3 desenvolvedores full-time)
+- ❗ Aprovar escopo e timeline final (16 semanas)
+- ❗ Alocar recursos (2 desenvolvedores + 1 GP)
 - ❗ Definir grupo piloto (Follow-Up team)
-- ❗ Orçamento de investimento (R$ 85k-110k)
+- ❗ Confirmar alocação da equipe (1.293h totais)
 - ❗ Data de go-live objetivo (Semana 16)
 
 ### Deliverables Esperados
@@ -392,24 +388,27 @@ Azure Function: metrics-aggregator
 - 🏗️ Aprovação de arquitetura Azure
 - 🔧 Setup de ambientes OK
 
-## 💰 Investimento e ROI
+## 🎯 Cronograma e Alocação
 
-### Cenários de Investimento
-- **Conservador**: R$ 85.000 (7.8k tickets, 45min, payback 6.5 meses)
-- **Médio**: R$ 100.000 (10k tickets, 40min, payback 7 meses)
-- **Otimista**: R$ 110.000 (12k tickets, 35min, payback 6 meses)
+### Equipe Dedicada
+- **Renan Jordão**: 530h (Dev Full-Stack Senior - Azure Architecture, Backend, IA)
+- **Jhonathan Ducatti**: 530h (Dev Full-Stack Senior - Frontend React, Azure Functions, Power BI)
+- **Flamarion Fogaça**: 233h (GP/Tech Lead - Gestão, Liderança Técnica)
 
-### Benefícios Financeiros
-- Economia mensal: R$ 260.000+
-- Economia anual: R$ 3.120.000+
-- ROI 3 anos: 450%+
-- Payback: 6-8 meses
+### Distribuição por Fase
+- **Fase 1** (4 sem): 320h - Descoberta e Design
+- **Fase 2** (6 sem): 480h - Desenvolvimento Core
+- **Fase 3** (4 sem): 320h - Integração e Testes
+- **Fase 4** (2 sem): 173h - Piloto e Deploy
 
-### Benefícios Não-Financeiros
+**Total**: 1.293 horas em 16 semanas (4 meses)
+
+### Benefícios Operacionais
+- Redução de 87% no tempo manual (5.850h → 772h/mês)
+- Taxa de automação de 52% → 80%+
+- Acurácia IA de 92%
+- SLA compliance de 60% → 95%+
 - Satisfação do usuário (+20 pts NPS)
-- Retenção de clientes (melhor SLA)
-- Imagem DASA (inovação e tecnologia)
-- Produtividade do time (foco em casos complexos)
 
 ## 📞 Contato
 

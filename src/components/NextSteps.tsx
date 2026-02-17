@@ -52,7 +52,7 @@ export default function NextSteps() {
         owner: 'Equipe Leega',
         deadline: 'Semana 1-2',
         priority: 'ALTA',
-        description: 'Análise de requisitos, definição de arquitetura Azure-DASA, prototipagem UI/UX e planejamento de sprints (104h)',
+        description: 'Análise de requisitos, definição de arquitetura Azure-DASA, prototipagem UI/UX e planejamento de sprints (320h)',
       },
       {
         id: 6,
@@ -234,7 +234,7 @@ export default function NextSteps() {
             <ul className="space-y-2 text-sm text-blue-200">
               <li className="flex items-center gap-2">
                 <span className="text-blue-400">!</span>
-                Aprovar escopo e timeline final (12 semanas)
+                Aprovar escopo e timeline final (16 semanas)
               </li>
               <li className="flex items-center gap-2">
                 <span className="text-blue-400">!</span>
@@ -246,11 +246,11 @@ export default function NextSteps() {
               </li>
               <li className="flex items-center gap-2">
                 <span className="text-blue-400">!</span>
-                Aprovar orçamento de investimento
+                Confirmar alocação da equipe (1.293h totais)
               </li>
               <li className="flex items-center gap-2">
                 <span className="text-blue-400">!</span>
-                Confirmar data de go-live (Semana 12)
+                Confirmar data de go-live (Semana 16)
               </li>
             </ul>
           </div>

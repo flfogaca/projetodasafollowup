@@ -5,8 +5,8 @@ export default function EffortEstimateAzure() {
     {
       icon: Clock,
       label: 'Duração Total',
-      value: '12 semanas',
-      subtitle: '~3 meses de desenvolvimento',
+      value: '16 semanas',
+      subtitle: '4 meses de desenvolvimento',
       color: 'blue'
     },
     {
@@ -18,9 +18,9 @@ export default function EffortEstimateAzure() {
     },
     {
       icon: Target,
-      label: 'Meta PoC',
-      value: '52%',
-      subtitle: 'Automação resolutiva',
+      label: 'Esforço Total',
+      value: '1.293h',
+      subtitle: 'Horas totais do projeto',
       color: 'green'
     }
   ];
@@ -46,8 +46,8 @@ export default function EffortEstimateAzure() {
     },
     {
       icon: TrendingUp,
-      title: 'Foco em ROI',
-      description: 'Payback 6-8 semanas, dashboards Power BI demonstrando economia de FTE e tempo',
+      title: 'Foco em Eficiência',
+      description: 'Dashboards Power BI demonstrando ganhos operacionais, redução de tempo e automação',
       color: 'amber'
     },
     {
@@ -62,19 +62,19 @@ export default function EffortEstimateAzure() {
     {
       name: 'Flamarion Fogaça',
       role: 'Gerente de Projetos / Tech Lead',
-      hours: 'Gestão e liderança técnica',
+      hours: '233h totais',
       color: 'green'
     },
     {
       name: 'Renan Jordão',
       role: 'Desenvolvedor Full-Stack Sênior',
-      hours: '403h totais',
+      hours: '530h totais',
       color: 'blue'
     },
     {
       name: 'Jhonathan Ducatti',
       role: 'Desenvolvedor Full-Stack Sênior',
-      hours: '403h totais',
+      hours: '530h totais',
       color: 'cyan'
     }
   ];
@@ -174,9 +174,9 @@ export default function EffortEstimateAzure() {
 
               <div className="bg-gradient-to-r from-blue-600/20 to-cyan-600/20 rounded-lg p-6 border border-blue-500/30">
                 <div className="text-white font-bold text-lg mb-2">Total da Equipe</div>
-                <div className="text-3xl font-bold text-blue-400 mb-2">806 horas</div>
+                <div className="text-3xl font-bold text-blue-400 mb-2">1.293 horas</div>
                 <div className="text-slate-300 text-sm">
-                  2 desenvolvedores seniores + 1 GP/Tech Lead durante 12 semanas (~3 meses)
+                  2 desenvolvedores seniores + 1 GP/Tech Lead durante 16 semanas (4 meses)
                 </div>
                 <div className="mt-4 pt-4 border-t border-blue-500/30">
                   <div className="text-slate-400 text-sm mb-2">Dedicação 100% ao projeto DASA</div>
