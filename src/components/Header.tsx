@@ -15,7 +15,6 @@ export default function Header({ activeSection, setActiveSection }: HeaderProps)
     { id: 'technical-scope', label: 'Escopo' },
     { id: 'architecture', label: 'Arquitetura' },
     { id: 'kpis', label: 'KPIs' },
-    { id: 'roi', label: 'ROI' },
     { id: 'demo', label: 'Demo' },
     { id: 'cronograma', label: 'Cronograma' },
     { id: 'post-poc', label: 'Pós-PoC' },

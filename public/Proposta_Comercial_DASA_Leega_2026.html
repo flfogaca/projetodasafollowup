@@ -359,46 +359,45 @@
   .team-info h4 { margin: 0; font-size: 15px; color: #0f172a; }
   .team-info p { margin: 2px 0 0; font-size: 13px; color: #64748b; }
 
-  .scenario-card {
+  .kpi-card {
     border: 2px solid #e2e8f0;
     border-radius: 16px;
-    padding: 24px;
+    padding: 20px;
     text-align: center;
-    transition: all 0.2s;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   }
 
-  .scenario-card.recommended {
-    border-color: #0ea5e9;
+  .kpi-card.green {
+    border-color: #86efac;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  }
+
+  .kpi-card.blue {
+    border-color: #bae6fd;
     background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-    position: relative;
   }
 
-  .scenario-card.recommended::before {
-    content: 'RECOMENDADO';
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #0ea5e9;
-    color: #fff;
-    padding: 4px 16px;
-    border-radius: 12px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-  }
-
-  .scenario-card .price {
-    font-size: 32px;
+  .kpi-card .kpi-value {
+    font-size: 28px;
     font-weight: 800;
     color: #0f172a;
-    margin: 12px 0 8px;
+    margin: 8px 0 4px;
   }
 
-  .scenario-card .price-desc {
-    font-size: 13px;
+  .kpi-card.green .kpi-value { color: #059669; }
+  .kpi-card.blue .kpi-value { color: #0369a1; }
+
+  .kpi-card .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     color: #64748b;
-    margin-bottom: 16px;
+  }
+
+  .kpi-card .kpi-desc {
+    font-size: 12px;
+    color: #475569;
+    margin-top: 4px;
   }
 
   .divider {
@@ -429,13 +428,20 @@
   }
   .toc-item:hover { color: #0ea5e9; }
   .toc-num { color: #0ea5e9; font-weight: 600; margin-right: 12px; }
+
+  .gains-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
 </style>
 </head>
 <body>
 
 <div class="cover">
   <div class="cover-content">
-    <div class="cover-badge">Proposta Comercial v2.0</div>
+    <div class="cover-badge">Proposta Comercial v3.0</div>
     <h1>Automacao Inteligente do Follow-Up</h1>
     <p class="cover-subtitle">Transformacao do Service Desk DASA com IA Generativa e Stack 100% Azure</p>
     <div class="cover-meta">
@@ -465,16 +471,13 @@
   <div class="toc">
     <div class="toc-item"><span><span class="toc-num">01</span> Apresentacao da Leega</span></div>
     <div class="toc-item"><span><span class="toc-num">02</span> Contexto e Desafios da DASA</span></div>
-    <div class="toc-item"><span><span class="toc-num">03</span> Solucao Proposta</span></div>
+    <div class="toc-item"><span><span class="toc-num">03</span> Solucao Proposta e Ganhos Operacionais</span></div>
     <div class="toc-item"><span><span class="toc-num">04</span> Escopo Tecnico e Funcional (7 Modulos)</span></div>
     <div class="toc-item"><span><span class="toc-num">05</span> Arquitetura e Tecnologia - Stack 100% Azure/DASA</span></div>
-    <div class="toc-item"><span><span class="toc-num">06</span> Cronograma e Metodologia (5 Fases / 12 Semanas)</span></div>
+    <div class="toc-item"><span><span class="toc-num">06</span> Cronograma e Metodologia (4 Fases / 16 Semanas)</span></div>
     <div class="toc-item"><span><span class="toc-num">07</span> Equipe Leega Dedicada</span></div>
-    <div class="toc-item"><span><span class="toc-num">08</span> Investimento</span></div>
-    <div class="toc-item"><span><span class="toc-num">09</span> Retorno sobre Investimento (ROI)</span></div>
-    <div class="toc-item"><span><span class="toc-num">10</span> Sustentacao Pos-PoC</span></div>
-    <div class="toc-item"><span><span class="toc-num">11</span> Condicoes Comerciais</span></div>
-    <div class="toc-item"><span><span class="toc-num">12</span> Proximos Passos</span></div>
+    <div class="toc-item"><span><span class="toc-num">08</span> Sustentacao Pos-PoC</span></div>
+    <div class="toc-item"><span><span class="toc-num">09</span> Proximos Passos</span></div>
   </div>
 </div>
 
@@ -491,7 +494,7 @@
   <ul class="check-list">
     <li><strong>Stack 100% Azure/DASA</strong>: Zero custo de novas licencas, aproveitamento total da infraestrutura existente</li>
     <li><strong>Arquitetura Enterprise</strong>: Azure Logic Apps + Azure Functions + Azure SQL Database</li>
-    <li><strong>Foco em ROI demonstravel</strong>: Payback em 6-8 semanas, ROI de 1.098% em 3 anos</li>
+    <li><strong>Foco em eficiencia operacional demonstravel</strong>: Reducao de 87% nas horas manuais, acuracia IA de 92%</li>
     <li><strong>Reutilizacao de Ferramentas</strong>: ServiceNow TSM, Teams, Power BI, Twilio ja utilizados pela DASA</li>
     <li><strong>Escalabilidade</strong>: De PoC (52% automacao) a Plataforma Enterprise (95% automacao)</li>
   </ul>
@@ -543,7 +546,7 @@
 
 <!-- SECTION 3 -->
 <div class="container">
-  <h2><span class="section-num">03</span> Solucao Proposta</h2>
+  <h2><span class="section-num">03</span> Solucao Proposta e Ganhos Operacionais</h2>
   <p class="section-intro">
     Sistema de automacao inteligente para Service Desk utilizando <strong>100% Stack Azure/DASA</strong> que integra IA generativa (Azure OpenAI GPT-4o), orquestracao visual de processos (Azure Logic Apps), funcoes serverless (Azure Functions), banco de dados empresarial (Azure SQL Database) e comunicacao automatizada multicanal (Teams, SMS, WhatsApp).
   </p>
@@ -561,6 +564,40 @@
     <tr><td>NPS</td><td>65 pontos</td><td>85 pontos</td><td>+20 pts</td></tr>
     <tr><td>Horas Manuais/Mes</td><td>5.850h</td><td>~772h</td><td>-87%</td></tr>
   </table>
+
+  <h3>Principais Ganhos Operacionais</h3>
+  <div class="gains-grid">
+    <div class="kpi-card green">
+      <div class="kpi-label">Reducao de Esforco Manual</div>
+      <div class="kpi-value">-87%</div>
+      <div class="kpi-desc">De 5.850h para ~772h/mes</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Acuracia IA</div>
+      <div class="kpi-value">92%</div>
+      <div class="kpi-desc">Categorizacao com Azure OpenAI GPT-4o</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">SLA Compliance</div>
+      <div class="kpi-value">95%+</div>
+      <div class="kpi-desc">De 60% atual para 95%+</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Tempo por Ticket</div>
+      <div class="kpi-value">-89%</div>
+      <div class="kpi-desc">De 45 min para 5 min</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Taxa de Resposta</div>
+      <div class="kpi-value">85-90%</div>
+      <div class="kpi-desc">De 10-15% atual via Teams</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Capacidade</div>
+      <div class="kpi-value">+100%</div>
+      <div class="kpi-desc">Dobro de tickets processados/dia</div>
+    </div>
+  </div>
 </div>
 
 <div class="page-break"></div>
@@ -685,24 +722,22 @@
 <!-- SECTION 6 -->
 <div class="container">
   <h2><span class="section-num">06</span> Cronograma e Metodologia</h2>
-  <p class="section-intro">5 fases em 12 semanas (~3 meses) com metodologia Scrum e entregas incrementais.</p>
+  <p class="section-intro">4 fases em 16 semanas (~4 meses) com metodologia Scrum e entregas incrementais.</p>
 
   <div class="phase-bar">
-    <div class="phase" style="flex: 2; background: #0ea5e9;">F1 - 2 sem</div>
-    <div class="phase" style="flex: 5; background: #0369a1;">F2 - 5 sem</div>
-    <div class="phase" style="flex: 2; background: #059669;">F3 - 2 sem</div>
+    <div class="phase" style="flex: 4; background: #0ea5e9;">F1 - 4 sem</div>
+    <div class="phase" style="flex: 6; background: #0369a1;">F2 - 6 sem</div>
+    <div class="phase" style="flex: 4; background: #059669;">F3 - 4 sem</div>
     <div class="phase" style="flex: 2; background: #d97706;">F4 - 2 sem</div>
-    <div class="phase" style="flex: 1; background: #dc2626;">F5 - 1 sem</div>
   </div>
 
   <table>
     <tr><th>Fase</th><th>Duracao</th><th>Horas</th><th>Entregaveis</th></tr>
-    <tr><td><strong>F1: Descoberta e Design</strong></td><td>2 semanas</td><td>104h</td><td>Documento de arquitetura Azure-DASA, prototipos, backlog</td></tr>
-    <tr><td><strong>F2: Desenvolvimento Core</strong></td><td>5 semanas</td><td>416h</td><td>Azure Logic Apps, Functions, SQL schemas, dashboard</td></tr>
-    <tr><td><strong>F3: Integracao e Testes</strong></td><td>2 semanas</td><td>156h</td><td>Sistema integrado, relatorios de testes, documentacao</td></tr>
-    <tr><td><strong>F4: Piloto com Grupo Select</strong></td><td>2 semanas</td><td>78h</td><td>Sistema validado em homologacao, relatorio piloto</td></tr>
-    <tr><td><strong>F5: Deploy e Go-Live</strong></td><td>1 semana</td><td>52h</td><td>Sistema em producao, documentacao completa</td></tr>
-    <tr class="highlight-row"><td><strong>TOTAL</strong></td><td><strong>12 semanas</strong></td><td><strong>806h</strong></td><td></td></tr>
+    <tr><td><strong>F1: Descoberta e Design</strong></td><td>4 semanas</td><td>320h</td><td>Arquitetura Azure-DASA, prototipos, backlog, setup</td></tr>
+    <tr><td><strong>F2: Desenvolvimento Core</strong></td><td>6 semanas</td><td>480h</td><td>Azure Logic Apps, Functions, SQL schemas, M1-M4</td></tr>
+    <tr><td><strong>F3: Integracao e Testes</strong></td><td>4 semanas</td><td>320h</td><td>M5-M6, sistema integrado, relatorios de testes</td></tr>
+    <tr><td><strong>F4: Piloto e Deploy</strong></td><td>2 semanas</td><td>173h</td><td>Sistema em producao, documentacao, handover</td></tr>
+    <tr class="highlight-row"><td><strong>TOTAL</strong></td><td><strong>16 semanas</strong></td><td><strong>1.293h</strong></td><td></td></tr>
   </table>
 
   <h3>Metodologia</h3>
@@ -737,7 +772,7 @@
     <div class="team-avatar" style="background: #059669;">FF</div>
     <div class="team-info">
       <h4>Flamarion Fogaca</h4>
-      <p>Gerente de Projetos / Tech Lead - Gestao e lideranca tecnica</p>
+      <p>Gerente de Projetos / Tech Lead - Gestao e lideranca tecnica | 233h</p>
     </div>
   </div>
 
@@ -745,7 +780,7 @@
     <div class="team-avatar" style="background: #0369a1;">RJ</div>
     <div class="team-info">
       <h4>Renan Jordao</h4>
-      <p>Desenvolvedor Full-Stack Senior - Azure Architecture + Backend + Engine IA | 403h</p>
+      <p>Desenvolvedor Full-Stack Senior - Azure Architecture + Backend + Engine IA | 530h</p>
     </div>
   </div>
 
@@ -753,54 +788,13 @@
     <div class="team-avatar" style="background: #0891b2;">JD</div>
     <div class="team-info">
       <h4>Jhonathan Ducatti</h4>
-      <p>Desenvolvedor Full-Stack Senior - Frontend React + Azure Functions + Power BI | 403h</p>
+      <p>Desenvolvedor Full-Stack Senior - Frontend React + Azure Functions + Power BI | 530h</p>
     </div>
   </div>
 
   <div class="metric-highlight">
-    <div class="big-number">806h</div>
-    <div class="big-label">esforco total de desenvolvimento (403h x 2 desenvolvedores) | Dedicacao 100% durante 12 semanas</div>
-  </div>
-</div>
-
-<div class="page-break"></div>
-
-<!-- SECTION 8 -->
-<div class="container">
-  <h2><span class="section-num">08</span> Investimento</h2>
-  <p class="section-intro">Tres cenarios de investimento para atender diferentes necessidades e objetivos.</p>
-
-  <div class="card-grid">
-    <div class="scenario-card recommended">
-      <h4>Cenario 1: Conservador</h4>
-      <div class="price">R$ 385.000</div>
-      <div class="price-desc">7.8k tickets/mes | 52% automacao | 16 semanas | Payback 6-8 semanas</div>
-      <ul class="check-list" style="text-align: left;">
-        <li>Implementacao completa</li>
-        <li>60 dias suporte pos go-live</li>
-        <li>Documentacao e treinamento</li>
-      </ul>
-    </div>
-    <div class="scenario-card">
-      <h4>Cenario 2: Medio</h4>
-      <div class="price">R$ 425.000</div>
-      <div class="price-desc">10k tickets/mes | 65% automacao | 18 semanas | Payback 7 semanas</div>
-      <ul class="check-list" style="text-align: left;">
-        <li>Tudo do cenario 1</li>
-        <li>Integracao WhatsApp</li>
-        <li>90 dias suporte</li>
-      </ul>
-    </div>
-    <div class="scenario-card">
-      <h4>Cenario 3: Otimista</h4>
-      <div class="price">R$ 475.000</div>
-      <div class="price-desc">12k+ tickets/mes | 80% automacao | 20 semanas | Payback 6 semanas</div>
-      <ul class="check-list" style="text-align: left;">
-        <li>Tudo do cenario 2</li>
-        <li>Multi-idioma</li>
-        <li>120 dias suporte</li>
-      </ul>
-    </div>
+    <div class="big-number">1.293h</div>
+    <div class="big-label">esforco total do projeto (530h + 530h + 233h) | Dedicacao 100% durante 16 semanas (4 meses)</div>
   </div>
 
   <h3>O Que Esta Incluido</h3>
@@ -828,52 +822,10 @@
 
 <div class="page-break"></div>
 
-<!-- SECTION 9 -->
+<!-- SECTION 8 -->
 <div class="container">
-  <h2><span class="section-num">09</span> Retorno sobre Investimento (ROI)</h2>
-  <p class="section-intro">Analise financeira detalhada demonstrando o retorno excepcional do investimento.</p>
-
-  <div class="two-col">
-    <div class="metric-highlight">
-      <div class="big-number" style="font-size: 36px;">R$ 253.900</div>
-      <div class="big-label">economia mensal estimada</div>
-    </div>
-    <div class="metric-highlight">
-      <div class="big-number" style="font-size: 36px;">6-8 sem</div>
-      <div class="big-label">payback do investimento</div>
-    </div>
-  </div>
-
-  <h3>Calculo de Economia</h3>
-  <table>
-    <tr><th>Cenario</th><th>Horas/Mes</th><th>Custo/Mes</th></tr>
-    <tr><td>Atual (100% manual): 7.800 tickets x 45 min</td><td>5.850h</td><td>R$ 292.500</td></tr>
-    <tr><td>Futuro (92% automacao): 7.176 auto + 624 manual</td><td>~772h</td><td>R$ 38.600</td></tr>
-    <tr class="highlight-row"><td><strong>Economia Mensal</strong></td><td><strong>5.078h</strong></td><td><strong>R$ 253.900</strong></td></tr>
-  </table>
-
-  <h3>ROI em 3 Anos (Cenario Conservador)</h3>
-  <table>
-    <tr><th>Componente</th><th>Valor</th></tr>
-    <tr><td>Economia total 3 anos (R$ 3.046.800/ano x 3)</td><td>R$ 9.140.400</td></tr>
-    <tr><td>Investimento inicial</td><td>R$ 385.000</td></tr>
-    <tr><td>Custos recorrentes 3 anos (R$ 10.500/mes x 36)</td><td>R$ 378.000</td></tr>
-    <tr><td>Investimento total 3 anos</td><td>R$ 763.000</td></tr>
-    <tr class="highlight-row"><td><strong>ROI Liquido 3 Anos</strong></td><td><strong>R$ 8.377.400 (1.098%)</strong></td></tr>
-  </table>
-
-  <div class="metric-highlight">
-    <div class="big-number">1.098%</div>
-    <div class="big-label">ROI em 3 anos = Retorno de 11x o investimento</div>
-  </div>
-</div>
-
-<div class="page-break"></div>
-
-<!-- SECTION 10 -->
-<div class="container">
-  <h2><span class="section-num">10</span> Sustentacao Pos-PoC</h2>
-  <p class="section-intro">Custos recorrentes otimizados com stack 100% Azure-DASA.</p>
+  <h2><span class="section-num">08</span> Sustentacao Pos-PoC</h2>
+  <p class="section-intro">Custos recorrentes otimizados com stack 100% Azure-DASA apos o go-live.</p>
 
   <table>
     <tr><th>Categoria</th><th>Valor Mensal</th><th>Valor Anual</th><th>Observacao</th></tr>
@@ -896,38 +848,6 @@
       <div class="card-desc">R$ 90.000/ano (-65% economia)</div>
     </div>
   </div>
-</div>
-
-<div class="page-break"></div>
-
-<!-- SECTION 11 -->
-<div class="container">
-  <h2><span class="section-num">11</span> Condicoes Comerciais</h2>
-  <p class="section-intro">Opcoes de pagamento flexiveis para o Cenario Conservador (R$ 385.000).</p>
-
-  <h3>Opcao 1: Pagamento Tradicional (3 parcelas) - Recomendado</h3>
-  <table>
-    <tr><th>Parcela</th><th>%</th><th>Valor</th><th>Condicao</th></tr>
-    <tr><td>1a Parcela</td><td>30%</td><td>R$ 115.500</td><td>Assinatura do contrato + Kick-off</td></tr>
-    <tr><td>2a Parcela</td><td>40%</td><td>R$ 154.000</td><td>Conclusao da Fase 3 (Testes)</td></tr>
-    <tr><td>3a Parcela</td><td>30%</td><td>R$ 115.500</td><td>Go-Live em Producao</td></tr>
-  </table>
-
-  <h3>Opcao 2: Pagamento por Milestone (5 parcelas)</h3>
-  <table>
-    <tr><th>Parcela</th><th>%</th><th>Valor</th><th>Condicao</th></tr>
-    <tr><td>1a Parcela</td><td>20%</td><td>R$ 77.000</td><td>Assinatura + Fase 1</td></tr>
-    <tr><td>2a Parcela</td><td>25%</td><td>R$ 96.250</td><td>Fase 2 concluida</td></tr>
-    <tr><td>3a Parcela</td><td>20%</td><td>R$ 77.000</td><td>Fase 3 concluida</td></tr>
-    <tr><td>4a Parcela</td><td>20%</td><td>R$ 77.000</td><td>Fase 4 concluida</td></tr>
-    <tr><td>5a Parcela</td><td>15%</td><td>R$ 57.750</td><td>Go-Live + 30 dias estavel</td></tr>
-  </table>
-
-  <h3>Opcao 3: Pagamento a Vista</h3>
-  <div class="metric-highlight" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-color: #86efac;">
-    <div class="big-number" style="color: #059669;">R$ 354.200</div>
-    <div class="big-label" style="color: #166534;">Desconto de 8% (economia de R$ 30.800)</div>
-  </div>
 
   <h3>Garantias Contratuais</h3>
   <ul class="check-list">
@@ -942,19 +862,19 @@
 
 <div class="page-break"></div>
 
-<!-- SECTION 12 -->
+<!-- SECTION 9 -->
 <div class="container">
-  <h2><span class="section-num">12</span> Proximos Passos</h2>
+  <h2><span class="section-num">09</span> Proximos Passos</h2>
   <p class="section-intro">Timeline proposta para aprovacao e inicio do projeto.</p>
 
   <h3>Decisoes Pendentes</h3>
   <table>
     <tr><th>Decisao</th><th>Responsavel</th><th>Status</th></tr>
-    <tr><td>Aprovar escopo tecnico e timeline</td><td>Olavo, Daniel, Fabio, Jonatan</td><td>Pendente</td></tr>
-    <tr><td>Aprovar orcamento R$ 385.000</td><td>Gestao DASA</td><td>Pendente</td></tr>
-    <tr><td>Definir modelo de pagamento</td><td>Financeiro DASA</td><td>Pendente</td></tr>
+    <tr><td>Aprovar escopo tecnico e timeline (16 semanas)</td><td>Olavo, Daniel, Fabio, Jonatan</td><td>Pendente</td></tr>
+    <tr><td>Aprovar orcamento do projeto</td><td>Gestao DASA</td><td>Pendente</td></tr>
     <tr><td>Alocar equipe Leega (2 Devs + 1 GP)</td><td>Leega</td><td>Confirmado</td></tr>
-    <tr><td>Provisionar acessos Azure</td><td>DevOps DASA</td><td>Pendente</td></tr>
+    <tr><td>Provisionar acessos Azure, ServiceNow e Teams</td><td>DevOps DASA</td><td>Pendente</td></tr>
+    <tr><td>Definir grupo piloto para Fase 4</td><td>Operacoes DASA</td><td>Pendente</td></tr>
   </table>
 
   <h3>Contato</h3>
@@ -968,6 +888,7 @@
 
   <p style="text-align: center; color: #94a3b8; font-size: 12px; margin-top: 40px;">
     Este documento e confidencial e destina-se exclusivamente a DASA.<br>
+    Proposta Comercial v3.0 - Automacao Inteligente do Follow-Up<br>
     &copy; 2026 Leega Tecnologia. Todos os direitos reservados.
   </p>
 </div>
