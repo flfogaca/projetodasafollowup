@@ -1,5 +1,5 @@
 import React from 'react';
-import { Rocket, TrendingUp, Users, Zap, Globe, Shield, Target, Sparkles, ArrowRight } from 'lucide-react';
+import { Rocket, TrendingUp, Users, Zap, Globe, Shield, Target, Sparkles, ArrowRight, Clock, CheckCircle, XCircle, AlertTriangle, AlertCircle, Info, Calendar } from 'lucide-react';
 
 export default function PostPoC() {
   const evolutionPhases = [
@@ -152,43 +152,64 @@ export default function PostPoC() {
     return colors[impact as keyof typeof colors] || colors['Média'];
   };
 
-  const supportPlans = [
+  const slaLevels = [
     {
-      tier: 'Bronze',
-      hours: '20h/mês',
-      description: 'Suporte básico para manutenção',
-      color: 'amber',
-      items: [
-        'Suporte técnico sob demanda',
-        'Correções de bugs',
-        'Atualizações de segurança',
-        'SLA: 72h para bugs críticos'
-      ]
+      label: 'Crítico',
+      time: '2h',
+      description: 'Sistema fora do ar ou impacto total na operação',
+      icon: AlertTriangle,
+      bg: 'from-red-900/40 to-red-950/40',
+      border: 'border-red-500/40',
+      iconColor: 'text-red-400',
+      badgeColor: 'bg-red-500/15 text-red-300 border-red-500/30',
+      timeColor: 'text-red-400',
     },
     {
-      tier: 'Prata',
-      hours: '40h/mês',
-      description: 'Suporte + melhorias evolutivas',
-      color: 'cyan',
-      items: [
-        'Tudo do plano Bronze',
-        'Melhorias evolutivas',
-        'Otimizações de performance',
-        'SLA: 48h para bugs críticos'
-      ]
+      label: 'Alto',
+      time: '4h',
+      description: 'Degradação grave com impacto em múltiplos usuários',
+      icon: AlertCircle,
+      bg: 'from-orange-900/40 to-orange-950/40',
+      border: 'border-orange-500/40',
+      iconColor: 'text-orange-400',
+      badgeColor: 'bg-orange-500/15 text-orange-300 border-orange-500/30',
+      timeColor: 'text-orange-400',
     },
     {
-      tier: 'Ouro',
-      hours: '80h/mês',
-      description: 'Suporte premium + desenvolvimento',
-      color: 'green',
-      items: [
-        'Tudo do plano Prata',
-        'Desenvolvimento de novas features',
-        'Análises preditivas',
-        'SLA: 24h para bugs críticos'
-      ]
-    }
+      label: 'Médio',
+      time: '8h',
+      description: 'Falha pontual com impacto limitado na operação',
+      icon: Info,
+      bg: 'from-yellow-900/40 to-yellow-950/40',
+      border: 'border-yellow-500/40',
+      iconColor: 'text-yellow-400',
+      badgeColor: 'bg-yellow-500/15 text-yellow-300 border-yellow-500/30',
+      timeColor: 'text-yellow-400',
+    },
+    {
+      label: 'Baixo',
+      time: '24h',
+      description: 'Melhorias, dúvidas ou ajustes sem urgência operacional',
+      icon: Clock,
+      bg: 'from-slate-800/40 to-slate-900/40',
+      border: 'border-slate-600/40',
+      iconColor: 'text-slate-400',
+      badgeColor: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
+      timeColor: 'text-slate-300',
+    },
+  ];
+
+  const includedItems = [
+    'Suporte técnico on-demand',
+    'Manutenção preventiva',
+    'Documentação e runbooks',
+    'Reuniões de status mensais',
+  ];
+
+  const excludedItems = [
+    'Novos módulos ou funcionalidades',
+    'Mudanças de requisitos fora do escopo',
+    'Treinamento adicional além do incluído',
   ];
 
   return (
@@ -203,50 +224,115 @@ export default function PostPoC() {
             Sustentação e Evolução Pós-PoC
           </h2>
           <p className="text-lg text-slate-400 max-w-3xl mx-auto">
-            Planos de suporte e visão estratégica de expansão ao longo dos próximos 24 meses
+            Contrato de suporte estruturado e visão estratégica de expansão ao longo dos próximos 24 meses
           </p>
         </div>
 
         <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border border-slate-700 rounded-xl p-8 mb-12">
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex items-center gap-3 mb-8">
             <div className="p-3 bg-gradient-to-br from-green-600/20 to-emerald-600/20 rounded-lg">
               <Shield className="w-6 h-6 text-green-400" />
             </div>
             <div>
-              <h3 className="text-2xl font-bold text-white">Planos de Suporte e Sustentação</h3>
-              <p className="text-slate-400 text-sm">Escolha o modelo de suporte adequado para sua operação</p>
+              <h3 className="text-2xl font-bold text-white">Contrato de Sustentação</h3>
+              <p className="text-slate-400 text-sm">Modelo único de suporte técnico contínuo pós-entrega</p>
             </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {supportPlans.map((plan) => {
-              const colorClasses = {
-                amber: 'from-amber-900/30 to-amber-900/20 border-amber-700/50 text-amber-400',
-                cyan: 'from-cyan-900/30 to-cyan-900/20 border-cyan-700/50 text-cyan-400',
-                green: 'from-green-900/30 to-emerald-900/20 border-green-700/50 text-green-400'
-              }[plan.color];
-
-              return (
-                <div key={plan.tier} className={`bg-gradient-to-br ${colorClasses} border rounded-xl p-6`}>
-                  <h4 className="text-2xl font-bold text-white mb-2">{plan.tier}</h4>
-                  <p className={`text-3xl font-bold mb-2 ${plan.color === 'amber' ? 'text-amber-400' : plan.color === 'cyan' ? 'text-cyan-400' : 'text-green-400'}`}>
-                    {plan.hours}
-                  </p>
-                  <p className="text-sm text-slate-300 mb-4">{plan.description}</p>
-                  <div className="space-y-2">
-                    {plan.items.map((item) => (
-                      <div key={item} className="flex items-start gap-2 text-sm text-slate-300">
-                        <div className={`w-1.5 h-1.5 rounded-full mt-1.5 ${plan.color === 'amber' ? 'bg-amber-400' : plan.color === 'cyan' ? 'bg-cyan-400' : 'bg-green-400'}`}></div>
-                        {item}
-                      </div>
-                    ))}
-                  </div>
+          <div className="grid grid-cols-3 gap-4 mb-8">
+            <div className="bg-slate-900/60 border border-slate-700 rounded-xl p-6 text-center">
+              <div className="flex justify-center mb-3">
+                <div className="p-2 bg-green-600/15 rounded-lg">
+                  <Clock className="w-5 h-5 text-green-400" />
                 </div>
-              );
-            })}
+              </div>
+              <p className="text-4xl font-bold text-green-400 mb-1">80h</p>
+              <p className="text-sm text-slate-300 font-medium">por mês</p>
+              <p className="text-xs text-slate-500 mt-1">Horas dedicadas</p>
+            </div>
+            <div className="bg-slate-900/60 border border-slate-700 rounded-xl p-6 text-center">
+              <div className="flex justify-center mb-3">
+                <div className="p-2 bg-blue-600/15 rounded-lg">
+                  <Calendar className="w-5 h-5 text-blue-400" />
+                </div>
+              </div>
+              <p className="text-4xl font-bold text-blue-400 mb-1">12</p>
+              <p className="text-sm text-slate-300 font-medium">meses</p>
+              <p className="text-xs text-slate-500 mt-1">Duração do contrato</p>
+            </div>
+            <div className="bg-slate-900/60 border border-slate-700 rounded-xl p-6 text-center">
+              <div className="flex justify-center mb-3">
+                <div className="p-2 bg-cyan-600/15 rounded-lg">
+                  <Target className="w-5 h-5 text-cyan-400" />
+                </div>
+              </div>
+              <p className="text-4xl font-bold text-cyan-400 mb-1">960h</p>
+              <p className="text-sm text-slate-300 font-medium">por ano</p>
+              <p className="text-xs text-slate-500 mt-1">Total garantido</p>
+            </div>
           </div>
 
-          <div className="mt-8 bg-emerald-900/20 border border-emerald-700/50 rounded-lg p-4">
+          <div className="grid md:grid-cols-2 gap-6 mb-8">
+            <div className="bg-green-900/15 border border-green-700/40 rounded-xl p-6">
+              <div className="flex items-center gap-2 mb-4">
+                <CheckCircle className="w-5 h-5 text-green-400" />
+                <h4 className="font-semibold text-green-300">O que está incluído</h4>
+              </div>
+              <div className="space-y-3">
+                {includedItems.map((item) => (
+                  <div key={item} className="flex items-start gap-3">
+                    <div className="w-5 h-5 rounded-full bg-green-500/20 border border-green-500/40 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-1.5 h-1.5 rounded-full bg-green-400"></div>
+                    </div>
+                    <span className="text-sm text-slate-300">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-red-900/10 border border-red-700/30 rounded-xl p-6">
+              <div className="flex items-center gap-2 mb-4">
+                <XCircle className="w-5 h-5 text-red-400" />
+                <h4 className="font-semibold text-red-300">O que não está incluído</h4>
+              </div>
+              <div className="space-y-3">
+                {excludedItems.map((item) => (
+                  <div key={item} className="flex items-start gap-3">
+                    <div className="w-5 h-5 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-1.5 h-1 bg-red-400 rounded-full"></div>
+                    </div>
+                    <span className="text-sm text-slate-400">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="mb-2">
+            <h4 className="text-base font-semibold text-white mb-4 flex items-center gap-2">
+              <Clock className="w-4 h-4 text-slate-400" />
+              SLA por Nível de Urgência
+            </h4>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {slaLevels.map((sla) => {
+                const Icon = sla.icon;
+                return (
+                  <div key={sla.label} className={`bg-gradient-to-br ${sla.bg} border ${sla.border} rounded-xl p-4`}>
+                    <div className="flex items-center gap-2 mb-3">
+                      <Icon className={`w-4 h-4 ${sla.iconColor}`} />
+                      <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${sla.badgeColor}`}>
+                        {sla.label}
+                      </span>
+                    </div>
+                    <p className={`text-3xl font-bold ${sla.timeColor} mb-1`}>{sla.time}</p>
+                    <p className="text-xs text-slate-500 leading-snug">{sla.description}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-6 bg-emerald-900/20 border border-emerald-700/50 rounded-lg p-4">
             <div className="flex items-start gap-3">
               <Shield className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
               <div className="text-sm">
