@@ -765,24 +765,66 @@
 <!-- SUSTENTACAO -->
 <div class="container">
   <h2><span class="sn">07</span> Sustentacao Pos-PoC</h2>
-  <p class="section-intro">Custos recorrentes otimizados com stack 100% Azure-DASA apos o go-live.</p>
+  <p class="section-intro">Contrato de suporte tecnico continuo apos o go-live, com modelo unico de 80h mensais dedicadas.</p>
 
+  <div class="card-row" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="stat-card">
+      <div class="stat-label">Horas Dedicadas</div>
+      <div class="stat-value">80h</div>
+      <div class="stat-desc">por mes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Duracao do Contrato</div>
+      <div class="stat-value">12</div>
+      <div class="stat-desc">meses</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Anual Garantido</div>
+      <div class="stat-value">960h</div>
+      <div class="stat-desc">por ano</div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top: 20px;">
+    <div class="highlight-box green">
+      <h4 style="margin: 0 0 10px; color: #065f46;">O que esta incluido</h4>
+      <ul class="check-list">
+        <li>Suporte tecnico on-demand</li>
+        <li>Manutencao preventiva</li>
+        <li>Documentacao e runbooks</li>
+        <li>Reunioes de status mensais</li>
+      </ul>
+    </div>
+    <div class="highlight-box" style="background: linear-gradient(135deg, #fff5f5 0%, #fee2e2 100%); border-color: #fca5a5;">
+      <h4 style="margin: 0 0 10px; color: #7f1d1d;">O que nao esta incluido</h4>
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 6px 0 6px 24px; position: relative; font-size: 12px; color: #334155;">
+          <span style="position: absolute; left: 0; color: #ef4444; font-weight: 700;">&#x2715;</span>
+          Novos modulos ou funcionalidades
+        </li>
+        <li style="padding: 6px 0 6px 24px; position: relative; font-size: 12px; color: #334155;">
+          <span style="position: absolute; left: 0; color: #ef4444; font-weight: 700;">&#x2715;</span>
+          Mudancas de requisitos fora do escopo
+        </li>
+        <li style="padding: 6px 0 6px 24px; position: relative; font-size: 12px; color: #334155;">
+          <span style="position: absolute; left: 0; color: #ef4444; font-weight: 700;">&#x2715;</span>
+          Treinamento adicional alem do incluido
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>SLA por Nivel de Urgencia</h3>
   <table>
-    <tr><th>Categoria</th><th>Item</th><th>Custo Mensal</th><th>Custo Anual</th></tr>
-    <tr><td rowspan="4">Infraestrutura Azure</td><td>Azure Functions (consumo)</td><td>R$ 0</td><td>R$ 0</td></tr>
-    <tr><td>Azure Logic Apps</td><td>R$ 0</td><td>R$ 0</td></tr>
-    <tr><td>Azure SQL Database (S3)</td><td>R$ 0</td><td>R$ 0</td></tr>
-    <tr><td>Azure Monitor + Insights</td><td>R$ 0</td><td>R$ 0</td></tr>
-    <tr class="subtotal-row"><td colspan="2"><strong>Subtotal Infraestrutura</strong></td><td><strong>R$ 0</strong></td><td><strong>R$ 0</strong></td></tr>
-    <tr><td>IA</td><td>Azure OpenAI GPT-4o (~400K tokens/dia)</td><td>R$ 2.500</td><td>R$ 30.000</td></tr>
-    <tr><td rowspan="2">Suporte</td><td>Suporte Tecnico On-Demand (20h/mes)</td><td>R$ 4.000</td><td>R$ 48.000</td></tr>
-    <tr><td>Monitoramento Automatico</td><td>R$ 1.000</td><td>R$ 12.000</td></tr>
-    <tr class="subtotal-row"><td colspan="2"><strong>Subtotal Suporte</strong></td><td><strong>R$ 5.000</strong></td><td><strong>R$ 60.000</strong></td></tr>
-    <tr class="total-row"><td colspan="2"><strong>TOTAL SUSTENTACAO</strong></td><td><strong>R$ 7.500/mes</strong></td><td><strong>R$ 90.000/ano</strong></td></tr>
+    <tr><th>Nivel</th><th>Tempo de Resposta</th><th>Criterio</th></tr>
+    <tr><td style="color: #dc2626; font-weight: 600;">Critico</td><td><strong>2h</strong></td><td>Sistema fora do ar ou impacto total na operacao</td></tr>
+    <tr><td style="color: #ea580c; font-weight: 600;">Alto</td><td><strong>4h</strong></td><td>Degradacao grave com impacto em multiplos usuarios</td></tr>
+    <tr><td style="color: #ca8a04; font-weight: 600;">Medio</td><td><strong>8h</strong></td><td>Falha pontual com impacto limitado na operacao</td></tr>
+    <tr><td style="color: #475569; font-weight: 600;">Baixo</td><td><strong>24h</strong></td><td>Melhorias, duvidas ou ajustes sem urgencia operacional</td></tr>
   </table>
 
   <div class="note-box">
-    <strong>Nota importante:</strong> A infraestrutura Azure (Logic Apps, Functions, SQL, Monitor) esta <strong>inclusa na subscription Azure existente da DASA</strong>, resultando em ZERO custo adicional de licencas. Os unicos custos recorrentes sao Azure OpenAI GPT-4o e suporte tecnico.
+    <strong>Infraestrutura 100% Azure-DASA:</strong> A infraestrutura Azure (Logic Apps, Functions, SQL, Monitor) esta <strong>inclusa na subscription Azure existente da DASA</strong>. O suporte foca em manutencao evolutiva, correcoes e melhorias continuas do sistema.
   </div>
 </div>
 
@@ -802,7 +844,7 @@
     <li>Azure OpenAI GPT-4o para categorizacao com meta de 92% acuracia</li>
     <li>Integracoes: ServiceNow TSM API, Microsoft Teams Graph API, Twilio API</li>
     <li>Dashboard operacional React + Power BI embarcado</li>
-    <li>Sustentacao otimizada: R$ 7.500/mes</li>
+    <li>Sustentacao Pos-PoC: 80h/mes de suporte tecnico dedicado por 12 meses (960h/ano)</li>
   </ul>
 
   <h3>Fatores de Risco e Mitigacao</h3>

@@ -825,39 +825,69 @@
 <!-- SECTION 8 -->
 <div class="container">
   <h2><span class="section-num">08</span> Sustentacao Pos-PoC</h2>
-  <p class="section-intro">Custos recorrentes otimizados com stack 100% Azure-DASA apos o go-live.</p>
+  <p class="section-intro">Contrato de suporte tecnico continuo apos o go-live, com modelo unico de 80h mensais dedicadas durante 12 meses.</p>
 
-  <table>
-    <tr><th>Categoria</th><th>Valor Mensal</th><th>Valor Anual</th><th>Observacao</th></tr>
-    <tr><td>Infraestrutura Azure</td><td><strong>R$ 0</strong></td><td><strong>R$ 0</strong></td><td>Incluso na subscription DASA</td></tr>
-    <tr><td>Azure OpenAI GPT-4o</td><td>R$ 2.500</td><td>R$ 30.000</td><td>~400K tokens/dia</td></tr>
-    <tr><td>Suporte Tecnico On-Demand (20h/mes)</td><td>R$ 4.000</td><td>R$ 48.000</td><td>Desenvolvedor sob demanda</td></tr>
-    <tr><td>Monitoramento Automatico</td><td>R$ 1.000</td><td>R$ 12.000</td><td>Azure Monitor + alertas</td></tr>
-    <tr class="highlight-row"><td><strong>TOTAL</strong></td><td><strong>R$ 7.500</strong></td><td><strong>R$ 90.000</strong></td><td></td></tr>
-  </table>
-
-  <div class="two-col">
-    <div class="card card-accent">
-      <div class="card-label">Modelo Original</div>
-      <div class="card-value" style="font-size: 20px;">R$ 21.400/mes</div>
-      <div class="card-desc">R$ 256.800/ano</div>
+  <div class="card-grid">
+    <div class="card card-accent" style="text-align: center;">
+      <div class="card-label">Horas Dedicadas</div>
+      <div class="card-value">80h</div>
+      <div class="card-desc">por mes</div>
     </div>
-    <div class="card" style="border-left: 4px solid #059669;">
-      <div class="card-label">Modelo Otimizado</div>
-      <div class="card-value" style="font-size: 20px; color: #059669;">R$ 7.500/mes</div>
-      <div class="card-desc">R$ 90.000/ano (-65% economia)</div>
+    <div class="card card-accent" style="text-align: center;">
+      <div class="card-label">Duracao do Contrato</div>
+      <div class="card-value">12</div>
+      <div class="card-desc">meses</div>
+    </div>
+    <div class="card card-accent" style="text-align: center;">
+      <div class="card-label">Total Anual Garantido</div>
+      <div class="card-value">960h</div>
+      <div class="card-desc">por ano</div>
     </div>
   </div>
 
-  <h3>Garantias Contratuais</h3>
-  <ul class="check-list">
-    <li><strong>Garantia de Qualidade</strong>: 60 dias de correcao de bugs sem custo (24h criticos, 48h medios)</li>
-    <li><strong>Acuracia IA</strong>: Minimo 85%, meta 92% - ajustes sem custo ate atingir</li>
-    <li><strong>Performance</strong>: &lt;2s para 95% das requisicoes</li>
-    <li><strong>Disponibilidade</strong>: 99.9% uptime (max 43 min downtime/mes)</li>
-    <li><strong>Codigo-fonte</strong>: Licenca perpetua para DASA</li>
-    <li><strong>Treinamento extra</strong>: Ate 8h adicionais sem custo se necessario</li>
-  </ul>
+  <div class="two-col">
+    <div class="card" style="border-left: 4px solid #059669; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);">
+      <h4 style="margin: 0 0 12px; color: #065f46;">O que esta incluido</h4>
+      <ul class="check-list">
+        <li>Suporte tecnico on-demand</li>
+        <li>Manutencao preventiva</li>
+        <li>Documentacao e runbooks</li>
+        <li>Reunioes de status mensais</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left: 4px solid #ef4444; background: linear-gradient(135deg, #fff5f5 0%, #fee2e2 100%);">
+      <h4 style="margin: 0 0 12px; color: #7f1d1d;">O que nao esta incluido</h4>
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 8px 0 8px 28px; position: relative; font-size: 13px; color: #334155;">
+          <span style="position: absolute; left: 0; color: #ef4444; font-weight: 700; font-size: 16px;">&#x2715;</span>
+          Novos modulos ou funcionalidades
+        </li>
+        <li style="padding: 8px 0 8px 28px; position: relative; font-size: 13px; color: #334155;">
+          <span style="position: absolute; left: 0; color: #ef4444; font-weight: 700; font-size: 16px;">&#x2715;</span>
+          Mudancas de requisitos fora do escopo
+        </li>
+        <li style="padding: 8px 0 8px 28px; position: relative; font-size: 13px; color: #334155;">
+          <span style="position: absolute; left: 0; color: #ef4444; font-weight: 700; font-size: 16px;">&#x2715;</span>
+          Treinamento adicional alem do incluido
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>SLA por Nivel de Urgencia</h3>
+  <table>
+    <tr><th>Nivel</th><th>Tempo de Resposta</th><th>Criterio</th></tr>
+    <tr><td style="color: #dc2626; font-weight: 600;">Critico</td><td><strong>2h</strong></td><td>Sistema fora do ar ou impacto total na operacao</td></tr>
+    <tr><td style="color: #ea580c; font-weight: 600;">Alto</td><td><strong>4h</strong></td><td>Degradacao grave com impacto em multiplos usuarios</td></tr>
+    <tr><td style="color: #ca8a04; font-weight: 600;">Medio</td><td><strong>8h</strong></td><td>Falha pontual com impacto limitado na operacao</td></tr>
+    <tr><td style="color: #475569; font-weight: 600;">Baixo</td><td><strong>24h</strong></td><td>Melhorias, duvidas ou ajustes sem urgencia operacional</td></tr>
+  </table>
+
+  <div class="metric-highlight" style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-color: #86efac;">
+    <p style="font-size: 13px; color: #065f46; margin: 0;">
+      <strong>Infraestrutura 100% Azure-DASA:</strong> A infraestrutura Azure (Logic Apps, Functions, SQL, Monitor) esta inclusa na subscription Azure existente da DASA. O suporte foca em manutencao evolutiva, correcoes e melhorias continuas do sistema.
+    </p>
+  </div>
 </div>
 
 <div class="page-break"></div>
